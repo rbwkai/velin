@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150">
+  <g fill="none" stroke="#17171a" stroke-width="1.2">
+    <circle cx="110" cy="85" r="24"/>
+    <circle cx="320" cy="85" r="24"/>
+    <circle cx="320" cy="85" r="19"/>
+    <path d="M40 85 H82"/>
+    <path d="M131 73 Q215 38 298 72"/>
+    <path d="M299 98 Q215 134 132 98"/>
+    <path d="M97 64 C80 20 140 20 123 64"/>
+    <path d="M307 64 C290 20 350 20 333 64"/>
+  </g>
+  <g fill="#17171a">
+    <path d="M86 85 l-9 -4 v8 z"/>
+    <path d="M301 73.500 l-10 -1 l4 -7 z"/>
+    <path d="M129 97 l10 1 l-4 7 z"/>
+    <path d="M122 66 l1 -10 l7 4 z"/>
+    <path d="M332 66 l1 -10 l7 4 z"/>
+  </g>
+  <g font-family="EB Garamond" font-size="17" fill="#7a2234" text-anchor="middle">
+    <text x="215" y="45">1</text>
+    <text x="215" y="134">1</text>
+    <text x="110" y="25">0</text>
+    <text x="320" y="25">0</text>
+  </g>
+  <g font-family="EB Garamond" font-size="16" font-style="italic" fill="#17171a" text-anchor="middle">
+    <text x="110" y="90">even</text>
+    <text x="320" y="90">odd</text>
+  </g>
+</svg>

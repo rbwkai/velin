@@ -1,0 +1,24 @@
+[package]
+name = "velin"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Turn a Markdown file into an elegant, LaTeX-style PDF"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/rbwkai/velin"
+keywords = ["markdown", "pdf", "typst", "typesetting", "obsidian"]
+categories = ["command-line-utilities", "text-processing"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4", features = ["derive"] }
+comrak = { version = "1", default-features = false }
+serde_yaml_ng = "0.10.0"
+typst = "0.15"
+typst-assets = { version = "0.15", features = ["fonts"] }
+typst-layout = "0.15"
+typst-pdf = "0.15"
+
+[profile.release]
+strip = true
