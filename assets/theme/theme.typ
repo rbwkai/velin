@@ -3,16 +3,19 @@
 //  After editing, reinstall:  cargo install --path .
 // ============================================================================
 
-// ---- 1. Palette: charcoal and oxblood ---------------------------------------
-// Charcoal does the work; oxblood is the second, quieter voice, used only for
+// ---- 1. Palette: charcoal and one accent -----------------------------------
+// Charcoal does the work; the accent is the second, quieter voice, used only for
 // thin rules, markers, links and small marks. The page itself stays white.
+// The charcoal and the neutrals below never change. The accent family comes from
+// `palette` (assets/theme/palettes.yaml), chosen with `velin --palette`: four hues
+// of identical lightness and saturation, so every one of them reads alike.
 #let ink       = rgb("#252529") // body text
 #let primary   = rgb("#17171a") // charcoal: title, headings, table rules
-#let accent    = rgb("#7a2234") // oxblood: rules, markers, links, code words
+#let accent    = palette.accent // rules, markers, links, code words
 #let muted     = rgb("#6e6c72") // subtitle, date, header, footer, captions
 #let hairline  = rgb("#d6d2cd") // the lightest rules and the contents leaders
 #let paper-tint = rgb("#f6f4f2") // behind key caps
-#let wash      = rgb("#f0e0e2") // behind ==highlighted== text: a soft rose
+#let wash      = palette.wash // behind ==highlighted== text: a soft tint of the accent
 
 // ---- 2. Fonts and sizes -----------------------------------------------------
 #let serif     = "EB Garamond"
@@ -48,20 +51,19 @@
 #let paper   = "a4"
 #let margins = (x: 3.0cm, top: 2.6cm, bottom: 3.0cm)
 
-// ---- 4. Callout colours: muted, chosen to sit beside charcoal and oxblood ---
+// ---- 4. Callout colours: the same family, rotated around the accent -------
 #let callout-colors = {
-  let slate = rgb("#3d5a63")
-  let sage = rgb("#4f6a50")
-  let bronze = rgb("#84632b")
-  let brick = rgb("#a3402f")
-  let plum = rgb("#5d4a72")
+  let tip = palette.tip
+  let success = palette.success
+  let warning = palette.warning
+  let danger = palette.danger
   (
     note: accent, info: accent, todo: accent,
-    abstract: slate, summary: slate, tldr: slate, tip: slate, hint: slate, important: slate,
-    success: sage, check: sage, done: sage,
-    question: bronze, help: bronze, faq: bronze, warning: bronze, caution: bronze, attention: bronze,
-    failure: brick, fail: brick, missing: brick, danger: brick, error: brick, bug: brick,
-    example: plum,
+    abstract: tip, summary: tip, tldr: tip, tip: tip, hint: tip, important: tip,
+    success: success, check: success, done: success,
+    question: warning, help: warning, faq: warning, warning: warning, caution: warning, attention: warning,
+    failure: danger, fail: danger, missing: danger, danger: danger, error: danger, bug: danger,
+    example: palette.example,
     quote: muted, cite: muted,
   )
 }

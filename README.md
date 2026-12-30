@@ -6,6 +6,7 @@ binary for Linux and macOS: no LaTeX, no Typst, no system fonts.
 ```
 velin book.md              # writes book.pdf next to it
 velin book.md -o out.pdf   # choose the output
+velin book.md -p blue      # choose the colours: red (default), blue, green, violet
 ```
 
 ## Install
@@ -84,10 +85,11 @@ hard-wrapped at a fixed width, set `strict-line-breaks: true`.
 
 | I want to change...                      | Edit                              |
 | ---------------------------------------- | --------------------------------- |
-| Colours, fonts, sizes, margins, paper    | `assets/theme/theme.typ` (top)    |
+| The accent colours (the palettes)        | `assets/theme/palettes.yaml`      |
+| Charcoal, fonts, sizes, margins, paper   | `assets/theme/theme.typ` (top)    |
 | Headings, title block, header, footer    | `assets/theme/theme.typ`          |
 | Callout colours, table and code styling  | `assets/theme/theme.typ`          |
-| Syntax highlighting colours              | `assets/theme/code.tmTheme`       |
+| Syntax highlighting (a template)         | `assets/theme/code.tmTheme`       |
 | Add a font                               | `assets/fonts/` + `src/engine/fonts.rs` |
 | Add a math symbol                        | `src/math/symbols.rs`             |
 | Add a math command                       | `src/math/parser.rs`              |
@@ -99,6 +101,7 @@ hard-wrapped at a fixed width, set `strict-line-breaks: true`.
 | Callouts / links / HTML                  | `src/markdown/{callouts,links,html}.rs` |
 | Math delimiters, comments, embeds        | `src/preprocess/mod.rs`           |
 | Command-line options                     | `src/main.rs`                     |
+| How a palette reaches the theme          | `src/palette.rs`                  |
 
 The theme and fonts are compiled into the binary, so after any change run
 `cargo install --path .` again.
@@ -126,7 +129,7 @@ cargo test --release
 
 EB Garamond for text, Garamond Math for equations, IBM Plex Mono for code. The
 page is white and carries no boxes or panels: it is text, thin rules, and two
-colours. **Charcoal** does the work (title, headings, table rules); **oxblood**
+colours. **Charcoal** does the work (title, headings, table rules); an **accent**
 is the second, quieter voice (short rules, list markers, links, code keywords).
 The proportions follow a few old, well-tested laws of page composition:
 
@@ -148,6 +151,34 @@ The proportions follow a few old, well-tested laws of page composition:
   italics.
 
 All of it is in the first sections of `assets/theme/theme.typ`.
+
+## Palettes
+
+Choose the colours with `-p` / `--palette` (`--theme` and `-t` also work):
+
+```
+velin notes.md -p green
+```
+
+| `--palette` | Character | Accent | Wash (`==highlight==`) |
+| --- | --- | --- | --- |
+| `red` (default) | oxblood | `#742a36` | `#f5e1e2` |
+| `blue` | midnight blue | `#11487d` | `#dce8f5` |
+| `green` | deep spruce | `#135341` | `#d9ebe4` |
+| `violet` | aubergine | `#543573` | `#e9e3f2` |
+
+Only the accent changes. The charcoal, the neutrals, the type and every position
+on the page are identical in all four (the tests check this word for word), and
+the four are one family: the accents share a lightness (OKLCH L = 0.396), the
+callout and code colours share another (L = 0.47), and each hue is shown at the
+same share of the saturation it can reach. The callout and code colours rotate
+around the accent so that none of them is ever mistaken for it; in `violet`, for
+example, the "example" callout turns blue. Sample documents: `demo/demo.pdf`
+(red) and `demo/demo-blue.pdf`, `demo/demo-green.pdf`, `demo/demo-violet.pdf`.
+
+To add a palette, copy a block in `assets/theme/palettes.yaml`, rename it and
+change the hexes; it is picked up by name. A test keeps every palette complete
+and at the same lightness.
 
 ## Fonts and licences
 

@@ -25,10 +25,10 @@ use comrak::{Arena, Node, Options, parse_document};
 
 use crate::math;
 use crate::metadata::{self, Metadata};
+use crate::palette::Palette;
 use crate::preprocess::{self, Preprocessed};
 
 const THEME: &str = include_str!("../../assets/theme/theme.typ");
-const CODE_THEME: &[u8] = include_bytes!("../../assets/theme/code.tmTheme");
 
 pub struct Document {
     /// Complete Typst source (theme + content).
@@ -93,7 +93,13 @@ fn optional(value: Option<&str>) -> String {
 }
 
 /// `source` is the whole Markdown file; images are found relative to `folder`.
+/// The document is set in the default palette.
 pub fn convert(source: &str, folder: &Path, file_stem: &str) -> Document {
+    convert_with(source, folder, file_stem, &Palette::default())
+}
+
+/// Like [`convert`], in the colours of `palette`.
+pub fn convert_with(source: &str, folder: &Path, file_stem: &str, palette: &Palette) -> Document {
     let mut warnings = Vec::new();
     let (yaml, body, first_line) = metadata::split(source);
     let meta = yaml.map(|y| metadata::parse(y, &mut warnings)).unwrap_or_default();
@@ -137,8 +143,9 @@ pub fn convert(source: &str, folder: &Path, file_stem: &str) -> Document {
     );
 
     let mut files = std::mem::take(&mut converter.images.files);
-    files.push(("/code.tmTheme".into(), CODE_THEME.to_vec()));
-    Document { source: format!("{THEME}\n{setup}\n{content}"), files, warnings: converter.warnings }
+    files.push(("/code.tmTheme".into(), palette.code_theme()));
+    let source = format!("{}{THEME}\n{setup}\n{content}", palette.typst());
+    Document { source, files, warnings: converter.warnings }
 }
 
 impl<'a> Converter<'a> {
