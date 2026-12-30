@@ -1,0 +1,58 @@
+# velin colour palettes.
+#
+# Charcoal and the neutrals are the same in every palette; a palette only
+# supplies the accent family below. The first palette is the default.
+#
+# The four are one family by construction, in OKLCH (a perceptually even space):
+#   accent   lightness 0.396, saturation 90% of what the hue can show (max 0.105)
+#   wash     lightness 0.925, chroma 0.022: the ==highlight== background
+#   others   lightness 0.470, saturation 90% of what the hue can show (max 0.085)
+# so only the hue changes. The "others" colour callouts and code: tip, success,
+# warning, danger and example. They rotate around the accent so that none of them
+# is ever mistaken for it (in violet, for example, `example` turns blue).
+#
+#   accent   thin rules, list markers, links, inline code, the `note` callout
+#   wash     highlighted text
+#   tip      tip/abstract callouts, function names in code
+#   success  success callouts, strings in code
+#   warning  warning/question callouts, numbers in code
+#   danger   danger/failure callouts, tags in code
+#   example  example callouts, types in code
+#
+# To add a palette, copy a block, rename it, and change the hexes.
+
+red:  # oxblood
+  accent: "#742a36"
+  wash: "#f5e1e2"
+  tip: "#1a6575"
+  success: "#3a673c"
+  warning: "#75541a"
+  danger: "#84483a"
+  example: "#694d7e"
+
+blue:  # midnight blue
+  accent: "#11487d"
+  wash: "#dce8f5"
+  tip: "#196767"
+  success: "#3a673c"
+  warning: "#75541a"
+  danger: "#844642"
+  example: "#6d4b7c"
+
+green:  # deep spruce
+  accent: "#135341"
+  wash: "#d9ebe4"
+  tip: "#335e89"
+  success: "#4d642d"
+  warning: "#75541a"
+  danger: "#844642"
+  example: "#6d4b7c"
+
+violet:  # aubergine
+  accent: "#543573"
+  wash: "#e9e3f2"
+  tip: "#19666e"
+  success: "#3a673c"
+  warning: "#75541a"
+  danger: "#844642"
+  example: "#385c8a"
